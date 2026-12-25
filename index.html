@@ -33,7 +33,7 @@ input,button{font:inherit;padding:.4rem}
 <header>
 <h1>إطلالات تقنية</h1>
 <p>شروحات وأدوات ومواقع واختصارات وملفات وأخبار تقنية، مصنفة وميسّرة لقارئ الشاشة، وتظهر دائمًا من الأحدث إلى الأقدم.</p>
-<p><button type="button" id="theme-toggle" aria-pressed="false">تفعيل الوضع الداكن</button></p>
+<p><button type="button" id="theme-toggle" aria-pressed="false">الوضع الداكن</button></p>
 <section class="breaking" id="breaking" aria-labelledby="breaking-h"><h2 id="breaking-h">أخبار عاجلة</h2><ul><li data-news-date="2026-12-24"><a href="#item-1057">مفاجأة سنة ألفين وسبعة وعشرين وصلت</a> — <time datetime="2026-12-24">2026-12-24</time></li><li data-news-date="2026-12-21"><a href="#item-1058">الايفون</a> — <time datetime="2026-12-21">2026-12-21</time></li><li data-news-date="2026-12-16"><a href="#item-1059">منقول، فيه مشكلة في التحديث الجديد أو ميزة في برايل وغالبية الناس يمكن ما تحب هالميزة،…</a> — <time datetime="2026-12-16">2026-12-16</time></li></ul><p><a href="#sec-أخبار">عرض كل الأخبار</a></p></section>
 <nav aria-labelledby="cats-h">
 <h2 id="cats-h">تصنيفات الموقع</h2>
@@ -14826,7 +14826,7 @@ function effective(){var t=document.documentElement.dataset.theme;
 if(t)return t;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
 function render(){var dark=effective()==='dark';
 btn.setAttribute('aria-pressed',dark?'true':'false');
-btn.textContent=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';}
+}
 btn.addEventListener('click',function(){var next=effective()==='dark'?'light':'dark';
 document.documentElement.dataset.theme=next;
 try{localStorage.setItem('itlalaat-theme',next);}catch(e){}
