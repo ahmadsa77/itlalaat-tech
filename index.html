@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem('itlalaat-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <title>إطلالات تقنية</title>
 <meta name="description" content="إطلالات تقنية: شروحات وأدوات ومواقع واختصارات وملفات وأخبار تقنية مصنفة وميسرة لقارئ الشاشة، مرتبة من الأحدث إلى الأقدم.">
 <link rel="canonical" href="https://ahmadsa77.github.io/itlalaat-tech/">
@@ -11,10 +13,19 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ahmadsa77.github.io/itlalaat-tech/">
 <style>
-body{font-family:system-ui,sans-serif;line-height:1.9;margin:0 auto;max-width:60rem;padding:1rem}
+:root{--bg:#fff;--fg:#111;--muted:#444;--link:#0645ad;--border:#888;--breaking-bg:#fff3cd;--breaking-fg:#111;--control-bg:#f2f2f2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121212;--fg:#f1f1f1;--muted:#bbb;--link:#8ab4f8;--border:#666;--breaking-bg:#3a2f00;--breaking-fg:#ffe9a8;--control-bg:#1e1e1e}}
+:root[data-theme=dark]{--bg:#121212;--fg:#f1f1f1;--muted:#bbb;--link:#8ab4f8;--border:#666;--breaking-bg:#3a2f00;--breaking-fg:#ffe9a8;--control-bg:#1e1e1e}
+body{font-family:system-ui,sans-serif;line-height:1.9;margin:0 auto;max-width:60rem;padding:1rem;background:var(--bg);color:var(--fg)}
+a{color:var(--link)}
 a:focus,button:focus,input:focus,summary:focus{outline:3px solid currentColor;outline-offset:2px}
-.item{border-top:1px solid #888;padding:.5rem 0}
-.meta{color:#444} @media (prefers-color-scheme:dark){.meta{color:#bbb}}
+.item{border-top:1px solid var(--border);padding:.5rem 0}
+.meta{color:var(--muted)}
+button,input{background:var(--control-bg);color:var(--fg);border:1px solid var(--border);border-radius:.3rem}
+.breaking{background:var(--breaking-bg);color:var(--breaking-fg);border:1px solid var(--border);border-radius:.5rem;padding:.5rem 1rem;margin:1rem 0}
+.breaking a{color:inherit;text-decoration:underline}
+.breaking h2{margin:.2rem 0;font-size:1.15rem}
+.breaking ul{margin:.2rem 0;padding-inline-start:1.2rem}
 input,button{font:inherit;padding:.4rem}
 .skip{position:absolute;right:-9999px} .skip:focus{position:static}
 .player video{width:100%;max-width:40rem;display:block}.player audio{width:100%;max-width:40rem;display:block}.player iframe{width:100%;max-width:40rem;border:0}.player button{margin:.2rem}.player input[type=range]{width:100%;max-width:40rem;display:block}
@@ -25,6 +36,8 @@ input,button{font:inherit;padding:.4rem}
 <header>
 <h1>إطلالات تقنية</h1>
 <p>شروحات وأدوات ومواقع واختصارات وملفات وأخبار تقنية، مصنفة وميسّرة لقارئ الشاشة، وتظهر دائمًا من الأحدث إلى الأقدم.</p>
+<p><button type="button" id="theme-toggle" aria-pressed="false">تفعيل الوضع الداكن</button></p>
+<section class="breaking" id="breaking" aria-labelledby="breaking-h"><h2 id="breaking-h">أخبار عاجلة</h2><ul><li data-news-date="2026-12-24"><a href="#item-1057">مفاجأة سنة ألفين وسبعة وعشرين وصلت</a> — <time datetime="2026-12-24">2026-12-24</time></li><li data-news-date="2026-12-21"><a href="#item-1058">الايفون</a> — <time datetime="2026-12-21">2026-12-21</time></li><li data-news-date="2026-12-16"><a href="#item-1059">منقول، فيه مشكلة في التحديث الجديد أو ميزة في برايل وغالبية الناس يمكن ما تحب هالميزة،…</a> — <time datetime="2026-12-16">2026-12-16</time></li><li data-news-date="2026-12-16"><a href="#item-1060">السلام عليكم ورحمة الله وبركاته هذا تطبيق جديد لاضافة اصوات للتعليق الصوتي VoiceOver…</a> — <time datetime="2026-12-16">2026-12-16</time></li><li data-news-date="2026-12-11"><a href="#item-1061">لعبة كبتن ماجد الاتاري القديم ملف اللعبة التنفيذي</a> — <time datetime="2026-12-11">2026-12-11</time></li></ul></section>
 <nav aria-labelledby="cats-h">
 <h2 id="cats-h">تصنيفات الموقع</h2>
 <ul>
@@ -14811,6 +14824,24 @@ input,button{font:inherit;padding:.4rem}
 <p>إطلالات تقنية — محتوى مصنف من مجتمع إطلالات تقنية، يُنشر على دفعات من الأحدث إلى الأقدم.</p>
 </footer>
 <script>
+(function(){var btn=document.getElementById('theme-toggle');
+function effective(){var t=document.documentElement.dataset.theme;
+if(t)return t;return window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+function render(){var dark=effective()==='dark';
+btn.setAttribute('aria-pressed',dark?'true':'false');
+btn.textContent=dark?'تفعيل الوضع الفاتح':'تفعيل الوضع الداكن';}
+btn.addEventListener('click',function(){var next=effective()==='dark'?'light':'dark';
+document.documentElement.dataset.theme=next;
+try{localStorage.setItem('itlalaat-theme',next);}catch(e){}
+render();});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+render();})();
+(function(){var bar=document.getElementById('breaking');if(!bar)return;
+var cutoff=Date.now()-7*24*60*60*1000,visible=0;
+bar.querySelectorAll('[data-news-date]').forEach(function(li){
+var d=new Date(li.dataset.newsDate+'T23:59:59');
+if(d.getTime()>=cutoff){visible++;}else{li.hidden=true;}});
+if(!visible)bar.hidden=true;})();
 const form=document.getElementById('search-form'),q=document.getElementById('q'),status=document.getElementById('status');
 function filter(){const v=q.value.trim().toLowerCase();let n=0;
 document.querySelectorAll('.item').forEach(el=>{const show=!v||el.dataset.text.includes(v)||el.textContent.toLowerCase().includes(v);el.hidden=!show;if(show)n++;});
