@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ahmadsa77.github.io/itlalaat-tech/sitemap.xml
