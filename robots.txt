@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://itlalaat.com/sitemap.xml
+Sitemap: https://itlalat.com/sitemap.xml
