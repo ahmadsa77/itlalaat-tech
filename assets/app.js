@@ -26,6 +26,23 @@ navigator.clipboard.writeText(url).then(
 function(){say('نُسخ رابط الموضوع، الصقه حيث تريد مشاركته.');},
 function(){say('رابط الموضوع: '+url);});}
 else say('رابط الموضوع: '+url);}});
+// Public visit counter (Ahmad, 2026-12-26): one aggregate number at the
+// foot of every page, «عدد الزيارات: كذا». The worker stores only that
+// number — no personal data, no cookies, no per-person tracking. Plain
+// text (no live region) so it never interrupts the screen reader; it is
+// read when the visitor reaches the footer. Pages published before the
+// static placeholder get the element created here, so the counter works
+// on every page through this shared script alone.
+(function(){var footer=document.querySelector('footer');if(!footer)return;
+var p=document.getElementById('visit-counter');
+if(!p){p=document.createElement('p');p.id='visit-counter';footer.appendChild(p);}
+p.textContent='عدد الزيارات: …';
+fetch('https://itlalaat-tech-counter.ahmad-sahly7007.workers.dev/hit',{method:'POST'})
+.then(function(r){if(!r.ok)throw new Error('counter');return r.json();})
+.then(function(d){var n=Number(d.visits);
+if(!isFinite(n))throw new Error('counter');
+p.textContent='عدد الزيارات: '+n.toLocaleString('ar-EG');})
+.catch(function(){p.remove();});})();
 
 // One delegated player for all clips (400+): no per-player listeners, no
 // media fetched until first play (data-src), other clips pause when one
